@@ -53,6 +53,22 @@ public class JsonValueFormatterTests
     }
 
     [Fact]
+    public void DateOnlyUsesTheGregorianCalendarRegardlessOfCurrentCulture()
+    {
+        var originalCulture = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("ar-SA", useUserOverride: false);
+            JsonLiteralTypesAreFormatted(new DateOnly(2016, 1, 1), "\"2016-01-01\"");
+            JsonLiteralTypesAreFormatted(System.DateOnly.MaxValue, "\"9999-12-31\"");
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = originalCulture;
+        }
+    }
+
+    [Fact]
     public void TimeOnly()
     {
         JsonLiteralTypesAreFormatted(new TimeOnly(13, 01, 01, 999), "\"13:01:01.9990000\"");

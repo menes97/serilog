@@ -522,10 +522,10 @@ public class JsonValueFormatter : LogEventPropertyValueVisitor<TextWriter, bool>
         output.Write('\"');
 
         Span<char> buffer = stackalloc char[10];
-        if (value.TryFormat(buffer, out int written, format: "yyyy-MM-dd"))
+        if (value.TryFormat(buffer, out int written, format: "yyyy-MM-dd", provider: CultureInfo.InvariantCulture))
             output.Write(buffer.Slice(0, written));
         else
-            output.Write(value.ToString("yyyy-MM-dd"));
+            output.Write(value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
 
         output.Write('\"');
     }
