@@ -1,10 +1,28 @@
-﻿using Serilog.Expressions.Parsing;
+﻿using System.Globalization;
+using Serilog.Expressions.Parsing;
 using Xunit;
 
 namespace Serilog.Expressions.Tests;
 
 public class ExpressionParserTests
 {
+    [Fact]
+    public void IdentifierDisplayNameIsStableUnderTurkishCulture()
+    {
+        var previous = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("tr-TR");
+            var parser = new ExpressionParser();
+            var ex = Assert.Throws<ArgumentException>(() => parser.Parse("A lik3 C"));
+            Assert.Contains("unexpected identifier", ex.Message);
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = previous;
+        }
+    }
+
     [Theory]
     [InlineData("contains(@Message, 'some text')", "contains(@Message, 'some text')")]
     [InlineData("AProperty", null)]
